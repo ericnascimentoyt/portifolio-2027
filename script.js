@@ -68,6 +68,50 @@ const navIo = new IntersectionObserver(entries => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 sections.forEach(s => navIo.observe(s));
 
+// Tema de fim de ano: liga sozinho de 1/dez a 6/jan (ou com ?natal na URL)
+const now = new Date();
+const isXmas = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6) || location.search.includes("natal");
+if (isXmas) {
+  document.body.classList.add("xmas");
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+  const btn = document.querySelector(".snow-btn");
+  let snowOn = !reduced;
+  try { if (localStorage.getItem("snow") === "off") snowOn = false; } catch (e) {}
+  let flakes = [], raf = null;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(90, innerWidth / 16));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.8 + .6, s: Math.random() * .6 + .25, d: Math.random() * Math.PI * 2
+    }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    for (const f of flakes) {
+      f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3;
+      if (f.y > innerHeight + 5) { f.y = -5; f.x = Math.random() * innerWidth; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  const setSnow = on => {
+    snowOn = on;
+    document.body.classList.toggle("no-snow", !on);
+    btn.setAttribute("aria-pressed", on);
+    try { localStorage.setItem("snow", on ? "on" : "off"); } catch (e) {}
+    cancelAnimationFrame(raf);
+    if (on) { resize(); draw(); }
+  };
+  addEventListener("resize", () => { if (snowOn) resize(); });
+  btn.addEventListener("click", () => setSnow(!snowOn));
+  setSnow(snowOn);
+}
+
 // Repositórios do GitHub (ao vivo)
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 fetch("https://api.github.com/users/ericnascimentoyt/repos?per_page=100&sort=updated")
