@@ -165,7 +165,7 @@ blockquote cite { display: block; margin-top: 8px; font-size: 13px; font-style: 
 .skill-group li { color: var(--muted); font-size: 14.5px; padding: 7px 0; border-top: 1px solid var(--line); }
 .skill-group li:first-child { border-top: 0; }
 
-.edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
 .edu-item { padding: 22px 24px; border-left: 2px solid var(--accent-2); background: var(--bg-2); border-radius: 0 12px 12px 0; }
 .edu-item strong { display: block; font-size: 15.5px; margin-bottom: 4px; }
 .edu-item span { font-size: 13px; color: var(--muted); font-family: var(--mono); }
