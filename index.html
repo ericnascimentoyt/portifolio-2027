@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Tema de fim de ano: ativado pelo script.js de 1/dez a 6/jan -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="xmas-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <header class="nav">
     <a href="#top" class="logo">eric<span>.</span>nascimento</a>
@@ -26,6 +29,7 @@
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contato" class="nav-cta">Contato</a></li>
+        <li class="xmas-only"><button class="snow-btn" type="button" aria-pressed="true" title="Ligar/desligar a neve">❄</button></li>
       </ul>
     </nav>
   </header>
@@ -34,7 +38,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Disponível para novos desafios</p>
+        <p class="eyebrow"><span class="xmas-off">Disponível para novos desafios</span><span class="xmas-only">Boas festas · rumo a 2027</span></p>
         <h1>Eric Nascimento</h1>
         <h2 class="role"><span id="typed">Arquiteto de Soluções</span><span class="caret">|</span></h2>
         <p class="lead">
@@ -51,7 +55,7 @@
 
     <!-- STATS -->
     <section class="stats reveal">
-      <div><strong data-count="40">0</strong><span>+ projetos entregues</span></div>
+      <div><strong data-count="50">0</strong><span>marcas atendidas</span></div>
       <div><strong data-count="9">0</strong><span>+ anos em e-commerce</span></div>
       <div><strong data-count="2">0</strong><span>pós-graduações</span></div>
       <div><strong>VTEX</strong><span>especialista certificado</span></div>
@@ -75,7 +79,6 @@
           </p>
           <blockquote>
             “Acredito muito na sorte, e descobri que quanto mais eu trabalho, mais sorte eu tenho.”
-            <cite>Thomas Jefferson</cite>
           </blockquote>
         </div>
       </div>
@@ -89,7 +92,7 @@
         <li class="reveal">
           <time>nov 2025 — atual</time>
           <h4>Arquiteto de Soluções <span>@ Cadastra</span></h4>
-          <p>Arquitetura de soluções para projetos de implantação, evolução e sustentação, com atuação junto ao time comercial. Clientes como Grupo Angeloni, Panasonic B2B, Klabin for You, Universal Music e Crocs BR.</p>
+          <p>Arquitetura de soluções para projetos de implantação, evolução e sustentação, com atuação junto ao time comercial. Clientes como Shell, Klabin, Malwee, Grupo Angeloni, Fleury e Universal Music.</p>
           <ul class="tags"><li>Solution design</li><li>Desenho técnico</li><li>Fluxogramas</li></ul>
         </li>
         <li class="reveal">
@@ -129,43 +132,129 @@
     <section id="projetos" class="section">
       <p class="section-tag">03 — projetos</p>
       <h3 class="section-title">Principais projetos</h3>
+      <p class="section-lead">Algumas das marcas em que atuei como arquiteto de soluções e especialista VTEX. Mais de 50 operações entre B2C, B2B, marketplace e omnichannel.</p>
       <div class="projects">
         <article class="project reveal">
+          <div class="brand"><strong>Shell</strong><span>Score Group</span></div>
+          <span class="p-kind">Varejo · B2C</span>
+          <p>Loja da Shell operada pela Score Group: limite de compra por CPF, regras de quantidade por produto e reforço de segurança no checkout.</p>
+          <ul class="tags"><li>CPF lock</li><li>Checkout</li><li>reCAPTCHA</li></ul>
+        </article>
+        <article class="project reveal">
+          <div class="brand"><strong>Klabin</strong><span>Klabin 4 You · ForYou B2B</span></div>
+          <span class="p-kind">B2C · B2B</span>
+          <p>Uma das maiores do papel e celulose: sellers dedicados por política comercial, frete multi-volume e condições de pagamento corporativas.</p>
+          <ul class="tags"><li>B2B Suite</li><li>Sellers</li><li>Frete</li></ul>
+        </article>
+        <article class="project reveal">
+          <div class="brand"><strong>Malwee</strong><span>Grupo Malwee</span></div>
+          <span class="p-kind">Moda · B2C</span>
+          <p>Creator Shop para influenciadores sobre B2B Suite, cashback nativo e roteamento de pedidos entre franquias.</p>
+          <ul class="tags"><li>Creator Shop</li><li>Franquias</li><li>OMS</li></ul>
+        </article>
+        <article class="project reveal">
+          <div class="brand"><strong>Angeloni</strong><span>Super · Eletro · Divvino</span></div>
           <span class="p-kind">Omnichannel</span>
-          <h4>Grupo Angeloni</h4>
-          <p>Arquitetura para Super, Eletro e Divvino: várias operações integradas em uma única estrutura omnichannel.</p>
-          <ul class="tags"><li>VTEX</li><li>Marketplace</li><li>Omnichannel</li></ul>
+          <p>Várias operações numa só estrutura: regionalização por CEP, Sales Channel Mapping em dezenas de lojas, assinaturas e sellers 3P.</p>
+          <ul class="tags"><li>Regionalização</li><li>Marketplace</li><li>Assinaturas</li></ul>
         </article>
         <article class="project reveal">
-          <span class="p-kind">B2B</span>
-          <h4>Panasonic B2B</h4>
-          <p>Implantação da plataforma B2B para as operações comerciais da Panasonic no Brasil.</p>
-          <ul class="tags"><li>VTEX</li><li>B2B</li><li>Integrações</li></ul>
+          <div class="brand"><strong>Universal Music</strong><span>Universal Music Brasil</span></div>
+          <span class="p-kind">Entretenimento</span>
+          <p>Loja da maior gravadora do mundo, unindo produtos físicos e digitais na mesma operação.</p>
+          <ul class="tags"><li>B2C</li><li>Integrações</li><li>Catálogo</li></ul>
         </article>
         <article class="project reveal">
-          <span class="p-kind">B2E</span>
-          <h4>Klabin for You</h4>
-          <p>E-commerce de uma das maiores produtoras de papel e celulose do Brasil.</p>
-          <ul class="tags"><li>VTEX</li><li>B2E</li><li>Catálogo</li></ul>
+          <div class="brand"><strong>Fleury</strong><span>Fleury · Hermes Pardini</span></div>
+          <span class="p-kind">Saúde · B2C/B2B</span>
+          <p>Jornada B2C e B2B com contexto por CEP e CPF/CNPJ, permissões de compra e exibição do imposto no preço.</p>
+          <ul class="tags"><li>B2B</li><li>Sessão</li><li>Tax</li></ul>
         </article>
         <article class="project reveal">
-          <span class="p-kind">B2C</span>
-          <h4>Universal Music</h4>
-          <p>Loja de gravadora unindo produtos físicos e digitais na mesma operação.</p>
-          <ul class="tags"><li>VTEX</li><li>B2C</li><li>Integrações</li></ul>
+          <div class="brand"><strong>La Rebaja</strong><span>Copservir · Colômbia</span></div>
+          <span class="p-kind">Farma · LATAM</span>
+          <p>Marketplace com mais de mil franquias, regionalizadas por endereço e ponto de retirada.</p>
+          <ul class="tags"><li>Franquias</li><li>Regionalização</li><li>Checkout</li></ul>
         </article>
         <article class="project reveal">
-          <span class="p-kind">B2C</span>
-          <h4>Crocs Brasil</h4>
-          <p>Arquitetura e evolução da operação de e-commerce da marca no Brasil.</p>
-          <ul class="tags"><li>VTEX</li><li>B2C</li><li>Omnichannel</li></ul>
+          <div class="brand"><strong>Privalia</strong><span>Privalia Brasil</span></div>
+          <span class="p-kind">Outlet · Marketplace</span>
+          <p>Marketplace com sellers integrados por hub, busca por loja e operação de alto volume.</p>
+          <ul class="tags"><li>Marketplace</li><li>Hub</li><li>Sellers</li></ul>
         </article>
-        <article class="project project-more reveal">
-          <h4>+35 outros projetos</h4>
-          <p>Implantação, evolução e sustentação para marcas do varejo brasileiro.</p>
-          <a href="#contato" class="link-arrow">Vamos conversar →</a>
+        <article class="project reveal">
+          <div class="brand"><strong>Iron Studios</strong><span>Época da Maeztra</span></div>
+          <span class="p-kind">Geek · Colecionáveis</span>
+          <p>Colecionáveis e estátuas licenciadas: uma loja de nicho, com público apaixonado e ticket alto.</p>
+          <ul class="tags"><li>B2C</li><li>Catálogo</li><li>Lançamentos</li></ul>
+        </article>
+        <article class="project reveal">
+          <div class="brand"><strong>Zona Criativa</strong><span>Época da Maeztra</span></div>
+          <span class="p-kind">Geek · Presentes</span>
+          <p>Ferramenta de personalização de garrafas direto na página de produto e análise de CRO.</p>
+          <ul class="tags"><li>Personalização</li><li>PDP</li><li>CRO</li></ul>
+        </article>
+        <article class="project reveal">
+          <div class="brand"><strong>Crocs</strong><span>Crocs Brasil</span></div>
+          <span class="p-kind">Moda · B2C</span>
+          <p>Participação pontual num projeto grande: lançamento da loja e do app da marca no Brasil.</p>
+          <ul class="tags"><li>App</li><li>B2C</li><li>Go-live</li></ul>
+        </article>
+        <article class="project reveal">
+          <div class="brand"><strong>Panasonic</strong><span>Panasonic B2B</span></div>
+          <span class="p-kind">Indústria · B2B</span>
+          <p>Plataforma B2B para as operações comerciais da Panasonic no Brasil.</p>
+          <ul class="tags"><li>B2B</li><li>Integrações</li><li>Catálogo</li></ul>
         </article>
       </div>
+
+      <h3 class="section-subtitle">Outras marcas que atendi</h3>
+      <ul class="clients reveal">
+        <li>Adimax</li>
+        <li>Alergoshop</li>
+        <li>A Nossa Drogaria</li>
+        <li>Ambev · Chopp Brahma Express</li>
+        <li>Aurora Fine Brands</li>
+        <li>Bandshop</li>
+        <li>Beatriz Werebe</li>
+        <li>Bottero</li>
+        <li>Braslimpo</li>
+        <li>Casa KM</li>
+        <li>Cocamar</li>
+        <li>Constance</li>
+        <li>Cooper Farma</li>
+        <li>Crescer Farma</li>
+        <li>Cromus</li>
+        <li>Daxgo</li>
+        <li>Decor Colors</li>
+        <li>Elastobor</li>
+        <li>Farmácias App</li>
+        <li>Gertec</li>
+        <li>Herbíssimo</li>
+        <li>Info Store</li>
+        <li>Invisalign</li>
+        <li>Jogê</li>
+        <li>Komeco</li>
+        <li>LAPP Shop</li>
+        <li>Loja PX</li>
+        <li>Lojas Becker</li>
+        <li>Lopas · Easy House</li>
+        <li>Lovely Denim (AR)</li>
+        <li>Opaque</li>
+        <li>Panapilhas</li>
+        <li>Polishop</li>
+        <li>Porto Brasil</li>
+        <li>Prismamoda (SV)</li>
+        <li>ROHO Homecenter (BO)</li>
+        <li>Santa Prata</li>
+        <li>Schioppa</li>
+        <li>Schuster</li>
+        <li>Style Store (AR)</li>
+        <li>The Joy Lab</li>
+        <li>Uddi</li>
+        <li>Web Jóias</li>
+      </ul>
+      <p class="clients-note muted">Implantação, evolução e sustentação na VTEX, no Brasil e na América Latina.</p>
 
       <h3 class="section-subtitle">No GitHub</h3>
       <div class="repos" id="repos">
@@ -184,7 +273,7 @@
         </div>
         <div class="skill-group reveal">
           <h4>Arquitetura</h4>
-          <ul><li>Solution design</li><li>Fluxogramas e desenho técnico</li><li>Integrações e APIs REST</li><li>Postman</li></ul>
+          <ul><li>Solution design</li><li>Fluxogramas e desenho técnico</li><li>Integrações e APIs REST</li><li>Pareceres e viabilidade técnica</li></ul>
         </div>
         <div class="skill-group reveal">
           <h4>Negócio</h4>
@@ -194,10 +283,18 @@
           <h4>Dev</h4>
           <ul><li>HTML, CSS, JavaScript</li><li>Node.js & MySQL</li><li>Git & GitHub</li><li>VS Code</li></ul>
         </div>
+        <div class="skill-group reveal">
+          <h4>IA & ferramentas</h4>
+          <ul><li>Claude Code</li><li>OpenAI Codex</li><li>Postman</li><li>Jira & Confluence</li><li>Miro & Lucid</li></ul>
+        </div>
       </div>
 
       <h3 class="section-subtitle">Formação</h3>
       <div class="edu">
+        <div class="edu-item reveal">
+          <strong>Análise e Desenvolvimento de Sistemas</strong>
+          <span>Unopar · Graduação</span>
+        </div>
         <div class="edu-item reveal">
           <strong>Pós-graduação em Arquitetura de Soluções</strong>
           <span>Anhanguera · 2023 — 2024</span>
@@ -222,13 +319,13 @@
       <ul class="socials">
         <li><a href="https://www.linkedin.com/in/ericnascimentoyt/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/ericnascimentoyt" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://instagram.com/ericnascimentoyt" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://instagram.com/ericnascimento.29" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Eric Nascimento · Feito com HTML, CSS e JS</p>
+    <p>© <span id="year"></span> Eric Nascimento · Feito com HTML, CSS e JS<span class="xmas-only"> · Feliz Natal e um ótimo 2027</span></p>
   </footer>
 
   <script src="script.js"></script>
