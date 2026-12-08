@@ -111,23 +111,3 @@ if (isXmas) {
   btn.addEventListener("click", () => setSnow(!snowOn));
   setSnow(snowOn);
 }
-
-// Repositórios do GitHub (ao vivo)
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-fetch("https://api.github.com/users/ericnascimentoyt/repos?per_page=100&sort=updated")
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(repos => {
-    const list = repos
-      .filter(r => !r.fork && r.name !== "ericnascimentoyt")
-      .slice(0, 6);
-    document.getElementById("repos").innerHTML = list.map(r => `
-      <a class="repo" href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener">
-        <strong>${escapeHtml(r.name)}</strong>
-        <span class="${r.language ? "lang" : ""}">${escapeHtml(r.language || "repo")}</span>
-        ${r.stargazers_count ? `<span> · ★ ${r.stargazers_count}</span>` : ""}
-      </a>`).join("");
-  })
-  .catch(() => {
-    document.getElementById("repos").innerHTML =
-      '<a class="repo" href="https://github.com/ericnascimentoyt" target="_blank" rel="noopener"><strong>github.com/ericnascimentoyt</strong><span>Ver todos os repositórios</span></a>';
-  });
